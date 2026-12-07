@@ -16,6 +16,7 @@ tide_go_icon 
 tide_java_icon 
 tide_jobs_icon 
 tide_kubectl_icon 󱃾
+tide_nim_icon 
 tide_nix_shell_icon 
 tide_node_icon  # Actual nodejs glyph is harder to see
 tide_os_icon $os_branding_icon
