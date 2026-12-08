@@ -45,6 +45,8 @@ tide_kubectl_bg_color normal
 tide_kubectl_color blue
 tide_nix_shell_bg_color normal
 tide_nix_shell_color brblue
+tide_nim_bg_color normal
+tide_nim_color yellow
 tide_node_bg_color normal
 tide_node_color green
 tide_os_bg_color normal
