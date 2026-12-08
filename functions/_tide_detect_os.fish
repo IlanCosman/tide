@@ -34,6 +34,8 @@ function _tide_detect_os_linux_cases -a file key
     switch (string lower $value)
         case alpine
             printf %s\n  FFFFFF 0D597F # from alpine logo
+        case aosc
+            printf %s\n  000000 007ED1 # from https://github.com/AOSC-Dev/logo/blob/master/aosc-os.svg
         case arch
             printf %s\n  1793D1 4D4D4D # from arch wiki header
         case cachyos
