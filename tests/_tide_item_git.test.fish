@@ -102,5 +102,9 @@ _git branch -m main
 mock git "--no-optional-locks status --porcelain" "string repeat -n100000 'D  some-file-name'\n"
 _git_item # CHECK: main +100000
 
+# No error when git isn't installed
+functions --erase git
+PATH= _git_item # CHECK:
+
 # ------ cleanup ------
 command rm -r $dir

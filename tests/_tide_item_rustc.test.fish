@@ -16,4 +16,8 @@ _rustc # CHECK:
 touch Cargo.toml
 _rustc # CHECK:  1.30.0
 
+# No error when rustc isn't installed
+functions --erase rustc
+PATH= _rustc # CHECK:
+
 command rm -r $rustcDir

@@ -22,4 +22,8 @@ _go # CHECK:
 touch go.work
 _go # CHECK:  1.16.5
 
+# No error when go isn't installed
+functions --erase go
+PATH= _go # CHECK:
+
 command rm -r $goDir

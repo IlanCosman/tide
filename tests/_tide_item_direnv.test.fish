@@ -16,3 +16,7 @@ _direnv # CHECK: ▼
 
 mock direnv status "echo Found RC allowed false"
 _direnv # CHECK: ▼
+
+# No error when direnv isn't installed
+functions --erase direnv
+PATH= _direnv # CHECK:
