@@ -26,4 +26,8 @@ OpenJDK 64-Bit Server VM (build 25.332-b04, mixed mode)' >&2"
 
 _java # CHECK:  1.8.0
 
+# No error when java isn't installed
+functions --erase java
+PATH= _java # CHECK:
+
 command rm -r $javaDir

@@ -21,4 +21,8 @@ touch shard.yml
 
 _crystal # CHECK: ⬢ 1.5.0
 
+# No error when crystal isn't installed
+functions --erase crystal
+PATH= _crystal # CHECK:
+
 command rm -r $crystal_directory

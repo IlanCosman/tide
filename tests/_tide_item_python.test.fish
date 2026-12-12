@@ -27,3 +27,12 @@ cd $python_directory
 set -lx VIRTUAL_ENV
 echo >requirements.txt
 _python # CHECK:  3.11.5
+
+# No error or empty badge when neither python3 nor python is installed
+functions --erase python3 python
+PATH= _python # CHECK:
+
+set -lx VIRTUAL_ENV /home/ilan/python_project/venv
+PATH= _python # CHECK:
+
+command rm -r $python_directory

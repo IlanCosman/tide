@@ -1,25 +1,8 @@
 function _tide_remove_unusable_items
-    # Remove tool-specific items for tools the machine doesn't have installed
-    set -l removed_items
-    for item in aws bun crystal direnv distrobox docker elixir gcloud git go java kubectl nix_shell node php pulumi python ruby rustc terraform toolbox zig
-        contains $item $tide_left_prompt_items $tide_right_prompt_items || continue
-
-        set -l cli_names $item
-        switch $item
-            case distrobox # there is no 'distrobox' command inside the container
-                set cli_names distrobox-export # 'distrobox-export' and 'distrobox-host-exec' are available
-            case nix_shell
-                set cli_names nix nix-shell
-            case python
-                set cli_names python python3
-        end
-        type --query $cli_names || set -a removed_items $item
-    end
-
-    set -U _tide_left_items (for item in $tide_left_prompt_items
-        contains $item $removed_items || echo $item
-    end)
-    set -U _tide_right_items (for item in $tide_right_prompt_items
-        contains $item $removed_items || echo $item
-    end)
+    # Keep all configured prompt items so dynamic PATH environments (e.g. nix
+    # develop, direnv, mise, asdf) can expose or hide tools per-shell without
+    # stripping them globally across universal variables. Each tool item guards
+    # its own binary availability at prompt render time.
+    set -U _tide_left_items $tide_left_prompt_items
+    set -U _tide_right_items $tide_right_prompt_items
 end
