@@ -46,7 +46,7 @@ function _tide_sub_bug-report
                 "os: $os" \
                 "terminal emulator: $terminal_emulator" \
                 "fish startup: $fish_startup_time" \
-                "fisher plugins: $_fisher_plugins"
+                "fisher plugins: $(functions --query fisher && fisher list | string join ' ')"
         end
     end
 end
