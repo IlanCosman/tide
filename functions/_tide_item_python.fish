@@ -3,9 +3,15 @@ function _tide_item_python
         path is .python-version Pipfile __init__.py pyproject.toml requirements.txt setup.py ||
         return
 
-    set -l py_cmd python
-    command -q python3 && set py_cmd python3
-    string match -qr "(?<v>[\d.]+)" -- ($py_cmd --version 2>/dev/null)
+    set -l py_cmd
+    if type -q python3
+        set py_cmd python3
+    else if type -q python
+        set py_cmd python
+    else
+        return
+    end
+    string match -qr "(?<v>[\d.]+)" -- ($py_cmd --version 2>/dev/null) || return
 
     if test -n "$VIRTUAL_ENV"
         string match -qr "^.*/(?<dir>.*)/(?<base>.*)" $VIRTUAL_ENV

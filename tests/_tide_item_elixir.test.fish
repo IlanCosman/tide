@@ -16,4 +16,8 @@ _elixir # CHECK:
 touch mix.exs
 _elixir # CHECK:  1.14.1
 
+# No error when elixir isn't installed
+functions --erase elixir
+PATH= _elixir # CHECK:
+
 command rm -r $elixirDir

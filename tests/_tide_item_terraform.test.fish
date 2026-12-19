@@ -19,4 +19,8 @@ _terraform # CHECK:
 mock terraform "workspace show" "echo test"
 _terraform # CHECK: 󱁢 test
 
+# No error when terraform isn't installed
+functions --erase terraform
+PATH= _terraform # CHECK:
+
 command rm -r $terraformDir

@@ -19,3 +19,7 @@ _docker # CHECK:  curr-context
 mock docker "context inspect" "echo curr-context"
 set -lx tide_docker_default_contexts curr-context
 _docker # CHECK:
+
+# No error when docker isn't installed
+functions --erase docker
+PATH= _docker # CHECK:

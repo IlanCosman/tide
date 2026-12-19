@@ -15,6 +15,11 @@ _bun # CHECK:
 
 touch bun.lock
 _bun # CHECK:  1.1.39
+
+# No error when bun isn't installed
+functions --erase bun
+PATH= _bun # CHECK:
+
 command rm bun.lock
 
 command rm -r $tmpdir

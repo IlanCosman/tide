@@ -18,4 +18,8 @@ _php # CHECK:
 touch composer.json
 _php # CHECK:  8.0.2
 
+# No error when php isn't installed
+functions --erase php
+PATH= _php # CHECK:
+
 command rm -r $phpDir

@@ -18,4 +18,8 @@ touch Gemfile
 
 _ruby # CHECK:  3.2.0
 
+# No error when ruby isn't installed
+functions --erase ruby
+PATH= _ruby # CHECK:
+
 command rm -r $ruby_directory

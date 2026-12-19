@@ -19,4 +19,8 @@ _zig # CHECK:  0.11.0
 mock zig version "echo 0.12.0-dev.789+e6590fea1"
 _zig # CHECK:  0.12.0-dev
 
+# No error when zig isn't installed
+functions --erase zig
+PATH= _zig # CHECK:
+
 command rm -r $zigDir

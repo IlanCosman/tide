@@ -18,3 +18,7 @@ _kubectl # CHECK: ⎈ curr-context
 
 mock kubectl "config view --minify --output" "echo curr-context/curr-namespace"
 _kubectl # CHECK: ⎈ curr-context/curr-namespace
+
+# No error when kubectl isn't installed
+functions --erase kubectl
+PATH= _kubectl # CHECK:
