@@ -9,7 +9,7 @@ function _tide_item_character
         switch $fish_bind_mode
             case insert
                 echo -ns $tide_character_icon
-            case default
+            case default operator f F t T
                 echo -ns $tide_character_vi_icon_default
             case replace replace_one
                 echo -ns $tide_character_vi_icon_replace
