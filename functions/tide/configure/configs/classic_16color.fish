@@ -1,5 +1,7 @@
 tide_aws_bg_color black
 tide_aws_color yellow
+tide_blood_bg_color black
+tide_blood_color red
 tide_bun_bg_color black
 tide_bun_color white
 tide_character_color brgreen
